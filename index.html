@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      canvas {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-[#0f172a] via-[#020617] to-[#020617] 
+             min-h-screen flex items-center justify-center">
+
+<canvas id="stars"></canvas>
+
+<script>
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let w, h;
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+const stars = Array.from({ length: 120 }, () => ({
+  x: Math.random() * w,
+  y: Math.random() * h,
+  r: Math.random() * 1.5,
+  s: Math.random() * 0.5 + 0.2
+}));
+
+function animateStars() {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "rgba(255,255,255,0.8)";
+
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    star.y += star.s;
+    if (star.y > h) {
+      star.y = 0;
+      star.x = Math.random() * w;
+    }
+  });
+
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+</script>
+
+<div class="w-11/12 max-w-5xl">
+
+  <div id="spaceBox"
+       class="bg-[#050505] hover:bg-[#111111]
+              text-[#d1d5db]
+              rounded-2xl p-10
+              flex flex-col md:flex-row items-center gap-10
+              shadow-[0_25px_60px_rgba(255,255,255,0.15)]
+              transition-all duration-300 ease-in-out">
+
+      <div class="flex-1 font-serif">
+          <h1 class="text-4xl font-bold mb-4">Hello, It's Me!</h1>
+          <h2 class="text-3xl font-bold mb-4">Kurmapu Abhinaya</h2>
+          <h3 class="text-2xl font-bold mb-4">WEB DESIGNER</h3>
+
+          <a href="index1.html"
+             class="inline-block mt-4 bg-[#111111] hover:bg-[#1f1f1f]
+                    text-white font-bold px-6 py-3 rounded-lg
+                    shadow-lg hover:shadow-2xl
+                    transition-all duration-300">
+             About Me
+          </a>
+      </div>
+
+      <div class="flex-1 flex justify-center">
+          <img src="ChatGPT Image Jan 8, 2026, 01_32_27 PM.png"
+               alt="Profile Image"
+               class="w-56 h-56 rounded-full object-cover
+                      border-4 border-[#1f1f1f]
+                      shadow-[0_20px_40px_rgba(255,255,255,0.25)]
+                      transition-all duration-300">
+      </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.getElementById("spaceBox");
+
+  box.addEventListener("mousemove", (e) => {
+    const rect = box.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = -(y - centerY) / 25;
+    const rotateY = (x - centerX) / 25;
+
+    box.style.transform = `
+      perspective(1000px)
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+      translateY(-6px)
+      scale(1.03)
+    `;
+
+    box.style.boxShadow = `
+      ${-rotateY * 2}px ${rotateX * 2}px 60px rgba(255,255,255,0.25)
+    `;
+  });
+
+  box.addEventListener("mouseleave", () => {
+    box.style.transform = `
+      perspective(1000px)
+      rotateX(0deg)
+      rotateY(0deg)
+      translateY(0)
+      scale(1)
+    `;
+    box.style.boxShadow = "0 25px 60px rgba(255,255,255,0.15)";
+  });
+});
+</script>
+
+</body>
+</html>
+

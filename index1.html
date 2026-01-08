@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Work</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      canvas{
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+    </style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>My Work</header>
+
+<div class="container">
+
+    <div class="box space-box">
+        <h2>BRIEF SUMMARY</h2>
+        <p>
+            I have a solid foundation in web development with hands-on experience in HTML,
+            CSS, and front-end design concepts. I create clean, responsive, and user-friendly
+            web pages while continuously improving my skills.
+        </p>
+    </div>
+
+    <div class="box space-box">
+        <h2>KEY TECHNOLOGIES</h2>
+        <div class="tech-list">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Node.js</span>
+            <span>React</span>
+            <span>Java</span>
+        </div>
+    </div>
+
+    <div class="box space-box">
+        <h2>EDUCATION</h2>
+
+        <div class="education">
+            <h3>Bachelor of Technology (B.Tech)</h3>
+            <p class="edu-college">Parul University</p>
+            <p class="edu-year">CGPA: 7.07</p>
+            <p class="edu-desc">
+                Currently pursuing B.Tech with a focus on web development,
+                programming, and practical software skills.
+            </p>
+        </div>
+
+        <div class="education">
+            <h3>Higher Secondary Education (12th)</h3>
+            <p class="edu-college">Gravity Junior College</p>
+            <p class="edu-year">Percentage: 81.9%</p>
+        </div>
+
+        <div class="education">
+            <h3>Secondary Education (10th)</h3>
+            <p class="edu-college">Oxford School</p>
+            <p class="edu-year">Percentage: 97.3%</p>
+        </div>
+    </div>
+  
+    <div class="box space-box glass-card">
+    <h2>ACHIEVEMENTS</h2>
+
+    <div class="achievements">
+        <div class="achievement-item">
+            <i class="fa-solid fa-database"></i>
+            <div>
+                <h4>Oracle Certification</h4>
+                <p>Completed Oracle-related coursework and practical training, gaining knowledge of database concepts and SQL fundamentals.</p>
+            </div>
+        </div>
+
+        <div class="achievement-item">
+            <i class="fa-solid fa-chart-column"></i>
+            <div>
+                <h4>Power BI</h4>
+                <p>Hands-on experience with Power BI for data visualization, dashboards, and basic data analysis.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="box space-box">
+        <h2>PROJECTS</h2>
+        <br>
+        <div class="project">
+            <h3>Inventory Management System</h3>
+            <p>
+                The Inventory Management System is developed to efficiently track, manage, and organize product stock, quantities, and availability in a structured digital format. The system helps reduce manual workload by maintaining accurate inventory records and minimizing human errors. It allows better monitoring of stock levels, ensuring timely updates and improved control over inventory operations. This project demonstrates an understanding of data organization, logical workflows, and system reliability, making it suitable for small to medium-scale business environments.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Document Summary Assistant</h3>
+            <p>
+                An intelligent tool that generates concise summaries from large documents,
+                improving productivity and information accessibility.
+            </p>
+        </div>
+    </div>
+
+
+    <div class="box space-box">
+        <h2>WEB LINKS</h2>
+        <div class="project-list">
+            <a href="https://kurmapuabhinaya.github.io/document-summary-assistant-project/" class="submit">Project </a>
+        </div>
+    </div>
+
+    <div class="box space-box">
+        <h2>PERSONAL DETAILS</h2>
+        <br>
+        <div class="personal-list">
+            <span>Email: kurmapuabhinaya058@gmail.com</span>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>@ contact to know more</p>
+</footer>
+
+
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let w, h;
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+const stars = Array.from({length: 140}, () => ({
+  x: Math.random() * w,
+  y: Math.random() * h,
+  r: Math.random() * 1.5,
+  s: Math.random() * 0.6 + 0.2
+}));
+
+function animateStars(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "rgba(255,255,255,0.8)";
+
+  stars.forEach(star=>{
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI*2);
+    ctx.fill();
+
+    star.y += star.s;
+    if(star.y > h){
+      star.y = 0;
+      star.x = Math.random() * w;
+    }
+  });
+
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+</script>
+
+<script>
+document.querySelectorAll(".space-box").forEach(box => {
+  box.addEventListener("mousemove", (e) => {
+    const rect = box.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const rotateX = -(y - rect.height/2) / 25;
+    const rotateY = (x - rect.width/2) / 25;
+
+    box.style.transform = `
+      perspective(1000px)
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+      translateY(-6px)
+      scale(1.02)
+    `;
+
+    box.style.boxShadow = `
+      ${-rotateY * 2}px ${rotateX * 2}px 50px rgba(255,255,255,0.25)
+    `;
+  });
+
+  box.addEventListener("mouseleave", () => {
+    box.style.transform = "none";
+    box.style.boxShadow = "0 25px 60px rgba(255,255,255,0.15)";
+  });
+});
+</script>
+
+</body>
+</html>
+
